@@ -1137,3 +1137,33 @@ img[src*="/aseprite/"] { image-rendering: pixelated; }
   .modal-panel { max-height: 92vh; }
   .modal-body { padding: 14px; }
 }
+
+/* Touch screens: no hover magnify on the bottom bar (it stays stuck after a tap) */
+@media (hover: none), (max-width: 700px) {
+  .dock-item { transform: none !important; }
+  .dock-tooltip { display: none; }
+}
+
+/* Phones: keep popups inside the visible screen, with the title and close button always showing */
+@media (max-width: 700px) {
+  .modal-backdrop { position: fixed; inset: 0; height: 100vh; height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 8px; box-sizing: border-box; }
+  .modal-panel { display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow: hidden; }
+  .modal-header { flex: 0 0 auto; padding: 12px 14px; gap: 10px; }
+  .modal-title { font-size: 17px; }
+  .modal-close { flex-shrink: 0; }
+  .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
+
+/* Touch screens: no magnify effect on the dock, which sticks after a tap and clips */
+@media (hover: none), (max-width: 700px) {
+  .dock-item { transform: none !important; }
+}
+
+/* Phone popups: fit the visible screen, below the browser's address bar */
+@media (max-width: 700px) {
+  .modal-backdrop { display: flex; justify-content: center; align-items: center; padding: 8px; height: 100vh; height: 100dvh; box-sizing: border-box; overflow: hidden; }
+  .modal-panel { display: flex; flex-direction: column; max-height: 100%; min-height: 0; overflow: hidden; }
+  .modal-header { flex-shrink: 0; padding: 12px 14px; }
+  .modal-title { font-size: 17px; }
+  .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+}
