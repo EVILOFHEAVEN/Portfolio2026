@@ -54,6 +54,10 @@ function App() {
   }, [goToSlide]);
 
   useEffect(() => {
+    if (worldRef.current) worldRef.current.uiHidden = uiHidden;
+  }, [uiHidden]);
+
+  useEffect(() => {
     worldRef.current?.setSlide(activeIndex);
   }, [activeIndex]);
 
@@ -151,7 +155,7 @@ function App() {
           </button>
           <button
             type="button"
-            className=${`hud-chip-btn ${autoTour ? 'active' : ''}`}
+            className=${`hud-chip-btn tour-btn ${autoTour ? 'active' : ''}`}
             onClick=${() => setAutoTour((v) => !v)}
             title="Toggle automatic fly-through tour"
           >
@@ -163,7 +167,7 @@ function App() {
             onClick=${() => setUiHidden((v) => !v)}
             title="Hide panels to inspect 3D islands (Shortcut: H)"
           >
-            ${uiHidden ? 'Show Card' : 'Inspect 3D'}
+            ${uiHidden ? 'Show Card' : '3D View'}
           </button>
           <div className="slide-counter">
             <strong>${String(activeIndex + 1).padStart(2, '0')}</strong> / ${String(ISLAND_SLIDES.length).padStart(2, '0')}

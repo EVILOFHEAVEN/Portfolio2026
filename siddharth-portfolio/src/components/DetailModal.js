@@ -190,9 +190,9 @@ function ResumeModalBody({ onJumpToSlide }) {
             </div>
           </div>
         </div>
-        <${MagnetButton} onClick=${() => window.open('./assets/SiddharthKore_Game_Designer_Resume.pdf', '_blank', 'noopener')}>
-          <span>⎙ Open Resume PDF</span>
-        <//>
+        <a className="magnet-btn how-download" href="./assets/SiddharthKore_Game_Designer_Resume.pdf" target="_blank" rel="noopener">
+          ⎙ Open Resume PDF
+        </a>
       </div>
 
       <p style=${{ fontSize: '13.5px', lineHeight: 1.55, color: 'var(--text-secondary)', marginBottom: '12px' }}>

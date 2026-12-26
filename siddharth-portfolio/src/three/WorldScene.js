@@ -976,6 +976,15 @@ export class WorldScene {
       const basePos = new THREE.Vector3(...slide.position);
       const offsetVec = new THREE.Vector3(...slide.cameraOffset);
 
+      // Phones: centre the island (above the card, or mid-screen in 3D View) and pull back to fit it
+      const narrow = this.camera.aspect < 0.9;
+      const lookVec = new THREE.Vector3(...slide.lookOffset);
+      if (narrow) {
+        lookVec.set(0, this.uiHidden ? 0.6 : -3.4, 0);
+        offsetVec.x = 0;
+        offsetVec.multiplyScalar(1.55);
+      }
+
       offsetVec.applyAxisAngle(new THREE.Vector3(0, 1, 0), this.orbitYaw);
       offsetVec.y += this.orbitPitch * 4.5;
 
@@ -985,7 +994,7 @@ export class WorldScene {
       }
 
       const desiredPos = basePos.clone().add(offsetVec);
-      const desiredLook = basePos.clone().add(new THREE.Vector3(...slide.lookOffset));
+      const desiredLook = basePos.clone().add(lookVec);
 
       const camLerp = 1 - Math.exp(-3.8 * dt);
       this.currentCamPos.lerp(desiredPos, camLerp);

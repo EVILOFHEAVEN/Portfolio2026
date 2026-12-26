@@ -138,6 +138,13 @@ function ArtPlanetContent({ slide, onOpenModal }) {
         )}
       </div>
 
+      <p style=${{ fontSize: '12.5px', color: 'var(--text-secondary)', textAlign: 'center', margin: '0 0 18px' }}>
+        You can check more of my illustrations on my Instagram handle${' '}
+        <a href="https://www.instagram.com/skcomicart/" target="_blank" rel="noopener noreferrer" style=${{ color: 'var(--accent-gold)', fontWeight: 700 }}>
+          @skcomicart
+        </a>
+      </p>
+
       <div style=${{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent-gold)', marginBottom: '7px' }}>
         ASEPRITES
       </div>

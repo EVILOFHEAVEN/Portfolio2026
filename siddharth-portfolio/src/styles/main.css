@@ -1110,3 +1110,30 @@ body,
 /* Aseprite pixel art */
 .pixel-thumb { object-fit: contain; object-position: center; background: #3a3c4e; }
 img[src*="/aseprite/"] { image-rendering: pixelated; }
+
+/* Hidden card must not block touches on the 3D view */
+.slide-overlay.hidden-ui .slide-card { pointer-events: none; visibility: hidden; }
+.webgl-stage { touch-action: none; }
+
+/* Phone layout */
+@media (max-width: 700px) {
+  .top-hud { flex-direction: column; align-items: stretch; gap: 8px; padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 0; pointer-events: none; }
+  .brand-pill { align-self: center; padding: 6px 14px; white-space: nowrap; }
+  .brand-sub, .top-hud .slide-counter, .tour-btn, .cursor-aura { display: none; }
+  .top-controls { justify-content: center; gap: 8px; }
+  .hud-chip-btn { white-space: nowrap; padding: 9px 13px; }
+  .slide-overlay { inset: 104px 8px 82px 8px; }
+  .slide-card, .slide-card.wide, .slide-card.hero-card { width: 100%; max-height: 56vh; padding: 16px; border-radius: 18px; }
+  .slide-title { font-size: 24px; margin-bottom: 8px; }
+  .slide-subtitle { font-size: 13px; line-height: 1.55; margin-bottom: 14px; }
+  .category-pill { margin-bottom: 10px; }
+  .meta-row { gap: 6px; margin-bottom: 14px; }
+  .portal-card { padding: 14px; }
+  .portal-card-row { flex-direction: column; gap: 10px; }
+  .portal-thumb { width: 100% !important; height: 140px !important; object-fit: cover; }
+  .dock-wrapper { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .dock-tooltip { display: none; }
+  .modal-backdrop { padding: 8px; }
+  .modal-panel { max-height: 92vh; }
+  .modal-body { padding: 14px; }
+}
